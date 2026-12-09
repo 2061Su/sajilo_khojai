@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sajilo_khojai/pages/dashboard_page.dart';
 import 'package:sajilo_khojai/pages/signup_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -96,6 +97,12 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       print("Login Success");
+                      Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DashboardPage(),
+                      ),
+                    );
                     }
                   },
                   child: const Text("Log In"),
