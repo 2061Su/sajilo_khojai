@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:sajilo_khojai/pages/login_page.dart';
+import 'package:sajilo_khojai/pages/splash_page.dart';
 
 
 class MyApp extends StatelessWidget {
@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginPage(),
+      home: SplashPage(),
       );
   }
 }
