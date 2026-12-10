@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sajilo_khojai/pages/onboarding_page1.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -15,7 +16,14 @@ class _SplashPageState extends State<SplashPage> {
 
     Future.delayed(
       const Duration(seconds: 3),
-      () {},
+      () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const OnboardingPage1(),
+          ),
+        );
+      },
     );
   }
 
