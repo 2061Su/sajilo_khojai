@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sajilo_khojai/pages/dashboard_page.dart';
 import 'package:sajilo_khojai/pages/signup_page.dart';
+import 'package:sajilo_khojai/widgets/my_button_widget.dart';
+import 'package:sajilo_khojai/widgets/my_textformfield_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -85,76 +87,35 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 30),
 
-              TextFormField(
+              MyTextFormFieldWidget(
                 controller: emailController,
-                decoration: InputDecoration(
-                  labelText: "Email",
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Email is required";
-                  }
-                  return null;
-                },
+                labelText: "Email",
+                errorText: "Email is required",
               ),
 
               const SizedBox(height: 20),
 
-              TextFormField(
+              MyTextFormFieldWidget(
                 controller: passwordController,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: "Password",
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Password is required";
-                  }
-                  return null;
-                },
+                labelText: "Password",
+                errorText: "Password is required",
+                isObscure: true,
               ),
 
               const SizedBox(height: 30),
 
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE85D3B),
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const DashboardPage(),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text(
-                    "Log In",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+              MyButtonWidget(
+                text: "Log In",
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DashboardPage(),
+                      ),
+                    );
+                  }
+                },
               ),
 
               const SizedBox(height: 20),

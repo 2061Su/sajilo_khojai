@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sajilo_khojai/widgets/my_textformfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -86,63 +87,27 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 25),
 
-                TextFormField(
+                MyTextFormFieldWidget(
                   controller: fullNameController,
-                  decoration: InputDecoration(
-                    labelText: "Full Name",
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Full Name is required";
-                    }
-                    return null;
-                  },
+                  labelText: "Full Name",
+                  errorText: "Full Name is required",
                 ),
 
                 const SizedBox(height: 15),
 
-                TextFormField(
+                MyTextFormFieldWidget(
                   controller: emailController,
-                  decoration: InputDecoration(
-                    labelText: "Email",
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Email is required";
-                    }
-                    return null;
-                  },
+                  labelText: "Email",
+                  errorText: "Email is required",
                 ),
 
                 const SizedBox(height: 15),
 
-                TextFormField(
+                MyTextFormFieldWidget(
                   controller: passwordController,
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    labelText: "Password",
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Password is required";
-                    }
-                    return null;
-                  },
+                  labelText: "Password",
+                  errorText: "Password is required",
+                  isObscure: true,
                 ),
 
                 const SizedBox(height: 15),
