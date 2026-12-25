@@ -1,24 +1,96 @@
 import 'package:material_ui/material_ui.dart';
 
-class DashboardPage extends StatelessWidget {
+import 'package:sajilo_khojai/pages/home_page.dart';
+import 'package:sajilo_khojai/pages/discover_page.dart';
+import 'package:sajilo_khojai/pages/favourites_page.dart';
+import 'package:sajilo_khojai/pages/my_profile_page.dart';
+
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
+
+  final List<Widget> lstBottomScreen = [
+    const HomePage(),
+    const DiscoverPage(),
+    const FavouritesPage(),
+    const MyProfilePage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF5F3F2),
+
       appBar: AppBar(
-        title: const Text("Dashboard"),
-        centerTitle: true,
-      ),
-      body: const Center(
-        child: Text(
-          "Dashboard",
-          style: TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
-          ),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE85D3B),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.location_on,
+                color: Colors.white,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              "Sajilo Khojai",
+              style: TextStyle(
+                color: Colors.black87,
+                fontSize: 20,
+              ),
+            ),
+          ],
         ),
       ),
+
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor: const Color(0xFFE85D3B),
+        unselectedItemColor: Colors.grey,
+        currentIndex: _selectedIndex,
+
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search),
+            label: "Discover",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite_border),
+            label: "Favourites",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: "My Profile",
+          ),
+        ],
+
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
+
+      body: lstBottomScreen[_selectedIndex],
     );
   }
 }
