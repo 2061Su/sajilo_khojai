@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sajilo_khojai/pages/onboarding_page1.dart';
 
 class SplashPage extends StatefulWidget {

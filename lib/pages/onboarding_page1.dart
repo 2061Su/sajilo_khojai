@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sajilo_khojai/pages/onboarding_page2.dart';
 
 class OnboardingPage1 extends StatelessWidget {
