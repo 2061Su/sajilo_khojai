@@ -55,6 +55,37 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
           ],
         ),
+        actions: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFEEE8),
+              shape: BoxShape.circle,
+            ),
+            child: const Text(
+              "AS",
+              style: TextStyle(
+                color: Color(0xFFE85D3B),
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(
+              Icons.menu,
+              color: Colors.black87,
+            ),
+          ),
+
+          const SizedBox(width: 8),
+        ],
       ),
 
       bottomNavigationBar: BottomNavigationBar(
