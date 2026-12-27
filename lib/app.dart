@@ -10,7 +10,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashPage(),
-      );
+      title: "Sajilo Khojai",
+      theme: ThemeData(
+        fontFamily: 'Poppins',
+      ),
+      home: const SplashPage(),
+    );
   }
 }
