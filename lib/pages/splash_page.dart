@@ -17,10 +17,12 @@ class _SplashPageState extends State<SplashPage> {
     Future.delayed(
       const Duration(seconds: 3),
       () {
+        if (!mounted) return;
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) => const OnboardingPage1(),
+            builder: (context) => const OnboardingPage1(),
           ),
         );
       },
@@ -30,32 +32,75 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      backgroundColor: const Color(0xFFF5F3F2),
+      body: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Expanded(
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
 
-            Icon(
-              Icons.restaurant,
-              size: 100,
-              color: Colors.deepOrange,
-            ),
+                    // App Logo
+                    Container(
+                      width: 110,
+                      height: 110,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE85D3B),
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      child: const Icon(
+                        Icons.location_on,
+                        size: 65,
+                        color: Colors.white,
+                      ),
+                    ),
 
-            SizedBox(height: 20),
+                    const SizedBox(height: 25),
 
-            Text(
-              "Sajilo Khojai",
-              style: TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
+                    // App Name
+                    const Text(
+                      "Sajilo Khojai",
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // Tagline
+                    const Text(
+                      "Discover restaurants that match you.",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
 
-            SizedBox(height: 10),
-
-            Text(
-              "Find Your Next Favorite Restaurant",
+            // Loading Indicator
+            const CircularProgressIndicator(
+              color: Color(0xFFE85D3B),
             ),
+
+            const SizedBox(height: 15),
+
+            const Text(
+              "Finding your next favourite place...",
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 13,
+              ),
+            ),
+
+            const SizedBox(height: 40),
           ],
         ),
       ),
