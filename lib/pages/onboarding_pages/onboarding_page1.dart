@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sajilo_khojai/pages/onboarding_page2.dart';
+import 'package:sajilo_khojai/pages/onboarding_pages/onboarding_page2.dart';
 
 class OnboardingPage1 extends StatelessWidget {
   const OnboardingPage1({super.key});

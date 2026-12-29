@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sajilo_khojai/pages/onboarding_page1.dart';
+import 'package:sajilo_khojai/pages/onboarding_pages/onboarding_page1.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

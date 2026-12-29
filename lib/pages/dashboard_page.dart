@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:sajilo_khojai/pages/home_page.dart';
-import 'package:sajilo_khojai/pages/discover_page.dart';
-import 'package:sajilo_khojai/pages/favourites_page.dart';
-import 'package:sajilo_khojai/pages/my_profile_page.dart';
+import 'package:sajilo_khojai/pages/bottom_pages/home_page.dart';
+import 'package:sajilo_khojai/pages/bottom_pages/discover_page.dart';
+import 'package:sajilo_khojai/pages/bottom_pages/favourites_page.dart';
+import 'package:sajilo_khojai/pages/bottom_pages/my_profile_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
