@@ -7,53 +7,90 @@ class OnboardingPage3 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+      backgroundColor: const Color(0xFFF5F3F2),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const SizedBox(height: 30),
 
-            Icon(
-              Icons.favorite,
-              size: 120,
-              color: Colors.deepOrange,
-            ),
-
-            SizedBox(height: 30),
-
-            Text(
-              "Save Your Favorites",
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
+              const Text(
+                "03 / 03",
+                style: TextStyle(
+                  color: Color(0xFFE85D3B),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
-              textAlign: TextAlign.center,
-            ),
 
-            SizedBox(height: 15),
+              const Spacer(),
 
-            Text(
-              "Keep track of restaurants you love and access them anytime.",
-              textAlign: TextAlign.center,
-            ),
+              Container(
+                width: 220,
+                height: 220,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE7DE),
+                  borderRadius: BorderRadius.circular(35),
+                ),
+                child: const Icon(
+                  Icons.favorite,
+                  size: 110,
+                  color: Color(0xFFE85D3B),
+                ),
+              ),
 
-            SizedBox(height: 50),
+              const SizedBox(height: 40),
 
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const LoginPage(),
+              const Text(
+                "Save What You Love",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              const Text(
+                "Save your favourite restaurants and easily find them whenever you're ready to explore.",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15, color: Colors.grey),
+              ),
+
+              const Spacer(),
+
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE85D3B),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  );
-                },
-                child: const Text("Get Started"),
+                  ),
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    "Get Started →",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
