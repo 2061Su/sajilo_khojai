@@ -17,6 +17,7 @@ class _SignupPageState extends State<SignupPage> {
 
   final _formKey = GlobalKey<FormState>();
 
+  String selectedGender = "Male";
   String selectedRole = "Customer";
   bool agreeToTerms = false;
 
@@ -57,10 +58,7 @@ class _SignupPageState extends State<SignupPage> {
             const SizedBox(width: 14),
             const Text(
               "Sajilo Khojai",
-              style: TextStyle(
-                fontSize: 24,
-                color: AppColor.text,
-              ),
+              style: TextStyle(fontSize: 24, color: AppColor.text),
             ),
           ],
         ),
@@ -104,6 +102,56 @@ class _SignupPageState extends State<SignupPage> {
                   labelText: "Full name",
                   hintText: "Aarav Sharma",
                   errorText: "Full name is required",
+                ),
+
+                const SizedBox(height: 25),
+
+                const Text(
+                  "Gender",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColor.text,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Row(
+                  children: [
+                    Row(
+                      children: [
+                        Radio<String>(
+                          value: "Male",
+                          groupValue: selectedGender,
+                          activeColor: AppColor.primary,
+                          onChanged: (value) {
+                            setState(() {
+                              selectedGender = value!;
+                            });
+                          },
+                        ),
+                        const Text("Male"),
+                      ],
+                    ),
+
+                    const SizedBox(width: 20),
+
+                    Row(
+                      children: [
+                        Radio<String>(
+                          value: "Female",
+                          groupValue: selectedGender,
+                          activeColor: AppColor.primary,
+                          onChanged: (value) {
+                            setState(() {
+                              selectedGender = value!;
+                            });
+                          },
+                        ),
+                        const Text("Female"),
+                      ],
+                    ),
+                  ],
                 ),
 
                 const SizedBox(height: 25),
@@ -160,10 +208,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const Text(
                   "✓ At least 8 characters · Both passwords match",
-                  style: TextStyle(
-                    color: AppColor.success,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: AppColor.success, fontSize: 12),
                 ),
 
                 const SizedBox(height: 30),
@@ -259,9 +304,7 @@ class _SignupPageState extends State<SignupPage> {
                     const Expanded(
                       child: Text(
                         "I agree to the Terms of Service and Privacy Policy.",
-                        style: TextStyle(
-                          fontSize: 13,
-                        ),
+                        style: TextStyle(fontSize: 13),
                       ),
                     ),
                   ],
@@ -320,9 +363,7 @@ class _SignupPageState extends State<SignupPage> {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       backgroundColor: AppColor.white,
-                      side: const BorderSide(
-                        color: AppColor.border,
-                      ),
+                      side: const BorderSide(color: AppColor.border),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
