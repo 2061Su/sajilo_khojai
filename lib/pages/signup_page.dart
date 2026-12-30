@@ -116,45 +116,43 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 10),
 
-                Row(
-                  children: [
-                    Row(
-                      children: [
-                        Radio<String>(
-                          value: "Male",
-                          groupValue: selectedGender,
-                          activeColor: AppColor.primary,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedGender = value!;
-                            });
-                          },
+                RadioGroup<String>(
+                  groupValue: selectedGender,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedGender = value!;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: Row(
+                          children: [
+                            Radio<String>(
+                              value: "Male",
+                              activeColor: AppColor.primary,
+                            ),
+                            Text("Male"),
+                          ],
                         ),
-                        const Text("Male"),
-                      ],
-                    ),
+                      ),
 
-                    const SizedBox(width: 20),
-
-                    Row(
-                      children: [
-                        Radio<String>(
-                          value: "Female",
-                          groupValue: selectedGender,
-                          activeColor: AppColor.primary,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedGender = value!;
-                            });
-                          },
+                      const Expanded(
+                        child: Row(
+                          children: [
+                            Radio<String>(
+                              value: "Female",
+                              activeColor: AppColor.primary,
+                            ),
+                            Text("Female"),
+                          ],
                         ),
-                        const Text("Female"),
-                      ],
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
 
-                const SizedBox(height: 25),
+                const SizedBox(height: 15),
 
                 MyTextFormFieldWidget(
                   controller: emailController,
